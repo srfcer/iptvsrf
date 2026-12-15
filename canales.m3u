@@ -28,7 +28,7 @@ https://mitv.getstreamhosting.com:1936/live/live/chunklist_w1917734841.m3u8
 https://stream-retroxtv.site/w/vL0fOJvIlsJTS1URy1131ah3.m3u8
 
 #EXTINF:-1 tvg-logo="https://gia.tv/streams/logo/209552.png" group-title="Peru",| OnTv |
-https://live20.bozztv.com/giatv/giatv-Ontv/Ontv/chunks.m3u8
+https://183.giatvcdn.com/giatv/giatv-Ontv/Ontv/chunks.m3u8
 
 #EXTINF:-1 tvg-logo="https://www.vivalivetv.com/public/files/shows/0/1/3922-294x165-FFFFFF.jpg" group-title="Peru", |RETRO X PLUS| 
 https://lbgo.bozztv.com/ssh101/ssh101/retp/chunks.m3u8
@@ -37,7 +37,7 @@ https://lbgo.bozztv.com/ssh101/ssh101/retp/chunks.m3u8
 https://acceso.mediosdecostarica.com:3192/hybrid/play.m3u8
 
 #EXTINF:-1 tvg-logo="https://gia.tv/images/m3u-default.png" group-title="Peru",PANTALLA CLASICA (SERIES)
-https://live20.bozztv.com/akamaissh101/ssh101/pantallaclasics/chunks.m3u8
+https://183.giatvcdn.com/ssh101/ssh101/pantallaclasics/chunks.m3u8
 
 #EXTINF:-1 tvg-id="telelima.pe" tvg-logo="https://www.latincable.pe/images/canales-tv/telelima.jpg" group-title="Peru",TELELIMA HD
 https://live-evg11.tv360.bitel.com.pe/bitel/telelimaSRT/chunks.m3u8
@@ -46,10 +46,10 @@ https://live-evg11.tv360.bitel.com.pe/bitel/telelimaSRT/chunks.m3u8
 https://183.bozztv.com/giatv/giatv-opinionsurc/opinionsurc/chunks.m3u8
 
 #EXTINF:-1 tvg-id="telemix" tvg-logo="" group-title="Peru",Tele Mix
-https://183.bozztv.com/giatv/giatv-telemixenvivo/telemixenvivo/chunks.m3u8
+https://183.giatvcdn.com/giatv/giatv-telemixenvivo/telemixenvivo/chunks.m3u8
 
 #EXTINF:-1 tvg-id="canal69" tvg-logo="" group-title="Peru",Canal 69
-https://live20.bozztv.com/akamaissh101/ssh101/canal69tv/chunks.m3u8
+https://183.giatvcdn.com/ssh101/ssh101/canal69tv/chunks.m3u8
 
 #EXTINF:-1 tvg-id="retrotv26" tvg-logo="" group-title="Peru",Retro Tv 26
 https://live20.bozztv.com/akamaissh101/ssh101/retrotv26/chunks.m3u8
@@ -71,6 +71,12 @@ https://acceso.mediosdecostarica.com:3873/hybrid/play.m3u8
 
 #EXTINF:-1 tvg-id="oxitvcanal36" tvg-logo="https://www.vivalivetv.com/public/files/shows/0/1/3801-320x180-000000.jpg" group-title="Peru", Oxi Tv
 https://streamunoapp.com:3520/live/oxitvcanal36live.m3u8
+
+#EXTINF:-1 tvg-id="CineHeroes" tvg-logo="" group-title="Peru", Cine Heroes
+https://183.giatvcdn.com/ssh101/ssh101/imcu/chunks.m3u8
+
+#EXTINF:-1 tvg-id="LaVozDeJesus" tvg-logo="" group-title="Peru",La Voz de Jesus HD (Playlist)
+https://183.giatvcdn.com/giatvplayout7/giatv-208429/tracks-v1a1/mono.ts.m3u8
 
 #EXTINF:-1 tvg-id="Latina" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Latina_Television_-_Logotipo.png/125px-Latina_Television_-_Logotipo.png" group-title="Peru",Latina
 https://live-evg7.tv360.bitel.com.pe/bitel/latina_abr/bitel/latina_720p/chunks.m3u8
@@ -196,7 +202,7 @@ https://cloudvideo.servers10.com:8081/impactotv/index.m3u8
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01602-themahqfrance-vivekanald-samsungspain/playlist.m3u8
 
 #EXTINFX:-1 tvg-id="MegaTVArequipa.pe" tvg-logo="https://i.imgur.com/q34E9V4.png" group-title="Peru",Mega TV (Arequipa)
-https://mc.servidor.stream:19360/megatv/megatv.m3u8
+https://183.giatvcdn.com/giatv/giatv-megatv/megatv/chunks.m3u8
 
 #EXTINF:-1 tvg-id="NativaTVSatipo.pe" tvg-logo="https://i.imgur.com/ScCAgGB.png" group-title="Peru",Nativa TV (Satipo)
 https://7.innovatestream.pe:19360/nativatv/nativatv.m3u8
@@ -271,11 +277,10 @@ https://183.bozztv.com/giatv/giatv-tvupandopro/tvupandopro/playlist.m3u8
 https://183.bozztv.com/giatv/giatv-retromagicochnl/retromagicochnl/playlist.m3u8
 
 #EXTINF:-1 tvg-logo="https://www.vivalivetv.com/public/files/shows/0/1/2472-320x180-000000.jpg" group-title="Peru", Guaymate TV | RP
-#https://live20.bozztv.com/akamaissh101/ssh101/guaymatetv/playlist.m3u8
-https://live20.bozztv.com/akamaissh101/ssh101/guaymatetv/chunks.m3u8
+https://183.giatvcdn.com/ssh101/ssh101/guaymatetv/chunks.m3u8
 
 #EXTINF:-1 tvg-logo="https://emisorasgt.com/wp-content/uploads/2025/11/sil-tv-suchitepequez-en-vivo.webp" group-title="Peru", SilTV | Guatemala
-https://live20.bozztv.com/giatv/giatv-SilTvOnline/SilTvOnline/playlist.m3u8
+https://183.giatvcdn.com/giatv/giatv-SilTvOnline/SilTvOnline/chunks.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.pinimg.com/originals/d0/75/e0/d075e04242243c392d051313d19a2f2b.jpg" group-title="Peru", El Lider TV Online | 
 https://5f700d5b2c46f.streamlock.net/ellidertvonline/ellidertvonline/playlist.m3u8
