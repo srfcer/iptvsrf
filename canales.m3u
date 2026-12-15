@@ -88,22 +88,22 @@ https://jireh-4-hls-video-pe-isp.dps.live/hls-video/567ffde3fa319fadf3419efda256
 https://jireh-1-hls-video-pe-isp.dps.live/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latinanoticias/latinanoticias.smil/latinanoticias/livestream3/chunks.m3u8
 
 #EXTINFX:-1 tvg-id="AmericaTkns" tvg-logo="https://raw.githubusercontent.com/jesaro15/iptv/main/images/americatv.jpg" group-title="Peru",04 | AMERICA TV ᴴᴰ |
-https://mdstrm.com/live-stream/6099b04d9418ac082441dd74.m3u8
+http://190.93.224.42/AMERICA-TV/index.m3u8
 
 #EXTINF:-1 tvg-id="AmericaTkns" tvg-logo="https://raw.githubusercontent.com/jesaro15/iptv/main/images/americatv.jpg" group-title="Peru",04 | AMERICA TV ᴴᴰ |
-http://skybacon.xyz:8080/live/akemiav/Nt2VFH@/31931.ts
+http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/america.stream/playlist.m3u8
 
 #EXTINF:-1 tvg-id="PanamericanaTkns" tvg-logo="https://i.imgur.com/8dElUGL.jpeg" group-title="Peru",05 | PANAMERICANA TV ᴴᴰ |
 https://live2.eu-north-1a.cf.dmcdn.net/sec2(bqpLOxlXuQFIIbEvJBwz0jxmtN44LACHHasJ9s6mtjZF4zRc2UdWCVCWAXpRJps9GKQyicE-m4ZMAI0l685wf0B_KaXkelVD4SwQLKklhxWUV_f81gI5dErlQW818TCS)/cloud/3/xa50i1c/s/live-720.m3u8
 
 #EXTINF:-1 tvg-name="Panamericana TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/26/Panamericana_tv_2009.png" tvg-id="PanamericanaTV.pe" tvg-country="PE" group-title="Peru",Panamericana TV
-http://skybacon.xyz:8080/live/akemiav/Nt2VFH@/124554.ts
+http://190.93.224.42/PANAMERICANA/index.m3u8
 
 #EXTINFX:-1 tvg-logo="https://i.imgur.com/4NMlwrm.jpeg" group-title="Peru",01 | WILLAX |
 https://live-evg7.tv360.bitel.com.pe/bitel/willax_abr/bitel/willax_720p/chunks.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.imgur.com/4NMlwrm.jpeg" group-title="Peru",01 | WILLAX |
-http://skybacon.xyz:8080/live/akemiav/Nt2VFH@/55207.ts
+http://190.93.224.42/WILLAX/index.m3u8
 
 #EXTINFX:-1 tvg-logo="https://i.imgur.com/XfRqKoI.jpeg" group-title="Peru",03 | RPP TV ᴴᴰ |
 https://jireh-3-hls-video-pe-isp.dps.live/hls-video/567ffde3fa319fadf3419efda25619456231dfea/rpptv/rpptv.smil/rpptv/livestream1/chunks.m3u8
@@ -130,10 +130,10 @@ https://live-evg20.tv360.bitel.com.pe/bitel/TVPeru-UDP_abr/bitel/TVPeru-udp_720p
 https://live-evg20.tv360.bitel.com.pe/bitel/Atv-UDP_abr/bitel/Atv-udp_720p/chunks.m3u8
 
 #EXTINF:-1 tvg-id="ATV.pe@SD" tvg-logo="https://i.imgur.com/eUzYZfg.png" group-title="Peru",ATV
-https://alba-pe-atv-atv.stream.mediatiquestream.com/index.m3u8
+http://190.93.224.42/ATV/index.m3u8
 
 #EXTINF:-1 tvg-id="atv.pe" tvg-logo="https://www.atv.pe/wp-content/uploads/2023/03/logo_atvSur_naranja-1.png" group-title="Peru",ATV Sur (480p)
-https://d3r5ioyjqcy69v.cloudfront.net/original.m3u8
+http://190.93.224.42/ATV-SUR/index.m3u8
 
 #EXTINF:-1 tvg-id="Global" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Global_logo_2019.png/120px-Global_logo_2019.png" group-title="Peru",GLOBAL TV (SD)
 https://live-evg7.tv360.bitel.com.pe/bitel/global_abr/bitel/global_720p/chunks.m3u8
@@ -181,7 +181,7 @@ https://live.obslivestream.com/viaaltomayomux/tracks-v1a1/mono.m3u8
 https://live.obslivestream.com/canal8/tracks-v1a1/mono.m3u8
 
 #EXTINFX:-1 tvg-id="Conecta2TV.pe" tvg-logo="https://i.imgur.com/cfHaLt2.png" group-title="Peru",Conecta2 TV (Lima) (720p) 
-https://servilive.com:3114/live/liveulive.m3u8
+https://live.obslivestream.com/conecta2/index.m3u8
 
 #EXTINF:-1 tvg-id="ControversiaTV.pe" tvg-logo="https://i.imgur.com/X7cPyP2.png" group-title="Peru",Controversia TV (Moyobamba) (720p)
 https://live.obslivestream.com/controversiatv/index.m3u8
