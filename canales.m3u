@@ -75,6 +75,9 @@ https://acceso.mediosdecostarica.com:3873/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="oxitvcanal36" tvg-logo="https://www.vivalivetv.com/public/files/shows/0/1/3801-320x180-000000.jpg" group-title="Peru", Oxi Tv
 https://5790d294af2dc.streamlock.net/oxitv/live/chunklist_w181790299.m3u8
 
+#EXTINF:-1 tvg-id="abctelevision" tvg-logo="https://gia.tv/streams/logo/211111.png" group-title="Peru", TL Estrella
+https://183.giatvcdn.com/giatv/giatv-TLESTRELLA/TLESTRELLA/chunks.m3u8
+
 #EXTINF:-1 tvg-id="CineHeroes" tvg-logo="" group-title="Peru", Cine Heroes
 https://183.giatvcdn.com/ssh101/ssh101/imcu/chunks.m3u8
 
