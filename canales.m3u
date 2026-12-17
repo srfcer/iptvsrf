@@ -54,14 +54,17 @@ https://183.giatvcdn.com/ssh101/ssh101/canal69tv/chunks.m3u8
 #EXTINF:-1 tvg-id="retrotv26" tvg-logo="" group-title="Peru",Retro Tv 26
 https://live20.bozztv.com/akamaissh101/ssh101/retrotv26/chunks.m3u8
 
+#EXTINF:-1 tvg-id="EstRetroTv" tvg-logo="https://gia.tv/streams/pptv/212458.png" group-title="Peru",Estacion Retro Tv
+https://183.giatvcdn.com/giatvplayout7/giatv-212458/tracks-v1a1/mono.ts.m3u8
+
 #EXTINF:-1 tvg-id="creamastertv" tvg-logo="" group-title="Peru",Crea Master Tv
-https://live20.bozztv.com/akamaissh101/ssh101/tv1251master/chunks.m3u8
+https://183.giatvcdn.com/ssh101/ssh101/tv1251master/chunks.m3u8
 
 #EXTINF:-1 tvg-id="playtv" tvg-logo="" group-title="Peru",Play Tv
-https://live20.bozztv.com/akamaissh101/ssh101/plaaytv/chunks.m3u8
+https://183.giatvcdn.com/ssh101/ssh101/plaaytv/chunks.m3u8
 
 #EXTINF:-1 tvg-id="tvcreativahonduras" tvg-logo="" group-title="Peru", Tv Creativa Honduras
-https://live20.bozztv.com/akamaissh101/ssh101/tctvhn/chunks.m3u8
+https://183.giatvcdn.com/ssh101/ssh101/tctvhn/chunks.m3u8
 
 #EXTINF:-1 tvg-id="abctelevision" tvg-logo="" group-title="Peru", ABC Television
 https://live-evg8.tv360.bitel.com.pe/bitel/abctelevisionSRT/chunks.m3u8
