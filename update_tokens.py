@@ -27,52 +27,76 @@ HEADERS = {
 # ==============================
 def obtener_panamericana():
 
+    import re
+    from playwright.sync_api import sync_playwright
+
     stream = None
 
     with sync_playwright() as p:
 
-        browser = p.chromium.launch(
-            headless=True
+        browser = p.chromium.launch(headless=True)
+
+        page = browser.new_page(
+            viewport={"width": 1920, "height": 1080}
         )
 
-        page = browser.new_page()
-
-        
         def on_request(request):
-        
+
             nonlocal stream
-        
+
             url = request.url
-        
+
+            # Identificar exclusivamente Panamericana
             if (
                 "dmcdn.net" in url
-                and ".m3u8" in url
-                and "live-" in url
                 and "xa50i1c" in url
+                and ".m3u8" in url
+                and "/live-" in url
             ):
-        
-                stream = re.sub(
-                    r"live-\d+",
-                    "live-720",
-                    url
+
+                # Capturar URL completa hasta el primer .m3u8
+                url_limpia = url.split(".m3u8")[0] + ".m3u8"
+
+                # Admitir formatos antiguos y nuevos
+                url_720 = re.sub(
+                    r"live-(?:h264-)?\d+\.m3u8$",
+                    "live-h264-720.m3u8"
+                    if "live-h264-" in url_limpia
+                    else "live-720.m3u8",
+                    url_limpia
                 )
-        
-                print("🎯 STREAM 720:")
-                print(stream)
-                
+
+                if stream is None:
+
+                    stream = url_720
+
+                    print("STREAM PANAMERICANA DETECTADO:")
+                    print(stream)
 
         page.on("request", on_request)
 
-        print("🔎 Abriendo Panamericana...")
+        print("Abriendo Panamericana...")
 
-        page.goto(
-            "https://panamericana.pe/tvenvivo",
-            wait_until="networkidle"
-        )
+        try:
 
-        page.wait_for_timeout(15000)
+            page.goto(
+                "https://panamericana.pe/tvenvivo",
+                wait_until="domcontentloaded",
+                timeout=60000
+            )
+
+            page.wait_for_timeout(25000)
+
+        except Exception as e:
+
+            print("Error cargando pagina:", e)
 
         browser.close()
+
+    if stream:
+        print("URL FINAL:", stream)
+    else:
+        print("No se encontro el stream de Panamericana")
 
     return stream
 
