@@ -47,7 +47,7 @@ def obtener_panamericana():
             if (
                 "dmcdn.net" in url
                 and ".m3u8" in url
-                and "live-" in url
+                and "live2-" in url
                 and "xa50i1c" in url
             ):
         
