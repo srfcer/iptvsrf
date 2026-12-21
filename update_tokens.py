@@ -1,216 +1,350 @@
 import os
+import re
 import base64
 import requests
-import re
 
 from playwright.sync_api import sync_playwright
 
 
-# ==============================
-# CONFIG
-# ==============================
+# ==========================================
+# CONFIGURACION
+# ==========================================
+
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 
 REPO = "srfcer/iptvsrf"
-PATH = "canales.m3u"
+BRANCH = "main"
 
-API_URL = f"https://api.github.com/repos/{REPO}/contents/{PATH}"
+PATH_CANALES = "canales.m3u"
+PATH_MASTER = "panamericana_master.m3u8"
+
+TVG_ID = 'tvg-id="PanamericanaTkns"'
+
+PANAMERICANA_URL = "https://panamericana.pe/tvenvivo"
+
+MASTER_PUBLIC_URL = (
+    f"https://raw.githubusercontent.com/"
+    f"{REPO}/{BRANCH}/{PATH_MASTER}"
+)
+
+GITHUB_API = f"https://api.github.com/repos/{REPO}/contents"
 
 HEADERS = {
-    "Authorization": f"token {GITHUB_TOKEN}",
-    "Accept": "application/vnd.github.v3+json"
+    "Authorization": f"Bearer {GITHUB_TOKEN}",
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
 }
 
 
-# ==============================
-# PANAMERICANA
-# ==============================
+# ==========================================
+# 1. CAPTURAR VIDEO Y AUDIO
+# ==========================================
+
 def obtener_panamericana():
 
-    import re
-    from playwright.sync_api import sync_playwright
+    video_url = None
+    audio_url = None
 
-    stream = None
+    print("Abriendo Panamericana...")
 
     with sync_playwright() as p:
 
         browser = p.chromium.launch(headless=True)
 
         page = browser.new_page(
-            viewport={"width": 1920, "height": 1080}
+            viewport={
+                "width": 1920,
+                "height": 1080
+            }
         )
 
         def on_request(request):
 
-            nonlocal stream
+            nonlocal video_url, audio_url
 
             url = request.url
 
-            # Identificar exclusivamente Panamericana
             if (
-                "dmcdn.net" in url
-                and "xa50i1c" in url
-                and ".m3u8" in url
-                and "/live-" in url
+                "dmcdn.net" not in url
+                or "xa50i1c" not in url
+                or ".m3u8" not in url
+            ):
+                return
+
+            # Conservar la URL hasta el primer .m3u8
+            # sin duplicaciones posteriores.
+            url_limpia = url.split(".m3u8")[0] + ".m3u8"
+
+            # VIDEO H264
+            if re.search(
+                r"/live-h264-\d+\.m3u8$",
+                url_limpia
             ):
 
-                # Capturar URL completa hasta el primer .m3u8
-                url_limpia = url.split(".m3u8")[0] + ".m3u8"
-
-                # Admitir formatos antiguos y nuevos
-                url_720 = re.sub(
-                    r"live-(?:h264-)?\d+\.m3u8$",
-                    "live-h264-720.m3u8"
-                    if "live-h264-" in url_limpia
-                    else "live-720.m3u8",
+                video_url = re.sub(
+                    r"live-h264-\d+\.m3u8$",
+                    "live-h264-720.m3u8",
                     url_limpia
                 )
 
-                if stream is None:
+                print("VIDEO DETECTADO:")
+                print(video_url)
 
-                    stream = url_720
+            # AUDIO AAC
+            elif re.search(
+                r"/live-aac-\d+\.m3u8$",
+                url_limpia
+            ):
 
-                    print("STREAM PANAMERICANA DETECTADO:")
-                    print(stream)
+                audio_url = url_limpia
+
+                print("AUDIO DETECTADO:")
+                print(audio_url)
 
         page.on("request", on_request)
-
-        print("Abriendo Panamericana...")
 
         try:
 
             page.goto(
-                "https://panamericana.pe/tvenvivo",
+                PANAMERICANA_URL,
                 wait_until="domcontentloaded",
                 timeout=60000
             )
 
-            page.wait_for_timeout(25000)
+            # Esperar solicitudes del reproductor.
+            for _ in range(30):
 
-        except Exception as e:
+                if video_url and audio_url:
+                    break
 
-            print("Error cargando pagina:", e)
+                page.wait_for_timeout(1000)
 
-        browser.close()
+        finally:
 
-    if stream:
-        print("URL FINAL:", stream)
-    else:
-        print("No se encontro el stream de Panamericana")
+            browser.close()
 
-    return stream
+    if not video_url:
+        print("ERROR: No se detecto video.")
+
+    if not audio_url:
+        print("ERROR: No se detecto audio.")
+
+    if not video_url or not audio_url:
+        return None, None
+
+    return video_url, audio_url
 
 
-# ==============================
-# GITHUB
-# ==============================
-def obtener_m3u():
+# ==========================================
+# 2. GENERAR PLAYLIST MAESTRO
+# ==========================================
 
-    r = requests.get(
-        API_URL,
-        headers=HEADERS
+def generar_master(video_url, audio_url):
+
+    master = f"""#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="Español",LANGUAGE="es",DEFAULT=YES,AUTOSELECT=YES,URI="{audio_url}"
+#EXT-X-STREAM-INF:BANDWIDTH=3500000,AVERAGE-BANDWIDTH=2800000,RESOLUTION=1280x720,CODECS="avc1.64001f,mp4a.40.2",AUDIO="audio"
+{video_url}
+"""
+
+    return master
+
+
+# ==========================================
+# 3. LEER ARCHIVOS DE GITHUB
+# ==========================================
+
+def obtener_archivo(path):
+
+    url = f"{GITHUB_API}/{path}"
+
+    respuesta = requests.get(
+        url,
+        headers=HEADERS,
+        params={"ref": BRANCH},
+        timeout=20
     )
 
-    print("🔎 GitHub status:", r.status_code)
+    if respuesta.status_code == 404:
+        return None, None
 
-    data = r.json()
+    respuesta.raise_for_status()
 
-    if "content" not in data:
-        print(data)
-        raise Exception("Error leyendo GitHub")
+    data = respuesta.json()
 
     contenido = base64.b64decode(
         data["content"]
-    ).decode()
+    ).decode("utf-8")
 
     return contenido, data["sha"]
 
 
-def subir(contenido, sha):
+# ==========================================
+# 4. GUARDAR ARCHIVO EN GITHUB
+# ==========================================
+
+def guardar_archivo(path, contenido, sha):
+
+    url = f"{GITHUB_API}/{path}"
 
     payload = {
-        "message": "Auto update Panamericana token",
+        "message": f"Actualizar {path} - Panamericana",
         "content": base64.b64encode(
-            contenido.encode()
-        ).decode(),
-        "sha": sha,
-        "branch": "main"
+            contenido.encode("utf-8")
+        ).decode("ascii"),
+        "branch": BRANCH
     }
 
-    r = requests.put(
-        API_URL,
+    if sha:
+        payload["sha"] = sha
+
+    respuesta = requests.put(
+        url,
         headers=HEADERS,
-        json=payload
+        json=payload,
+        timeout=30
     )
 
-    print("✅ GitHub update:", r.status_code)
-    print(r.text)
+    respuesta.raise_for_status()
+
+    print(f"GitHub actualizado: {path}")
+    print("STATUS:", respuesta.status_code)
 
 
-# ==============================
-# ACTUALIZAR M3U
-# ==============================
-def actualizar_m3u(contenido, nueva_url):
+# ==========================================
+# 5. ACTUALIZAR CANALES.M3U
+# ==========================================
 
-    lineas = contenido.splitlines()
+def actualizar_canales(contenido):
+
+    lineas = contenido.splitlines(
+        keepends=True
+    )
 
     for i, linea in enumerate(lineas):
 
-        if 'tvg-id="PanamericanaTkns"' in linea:
+        if TVG_ID not in linea:
+            continue
 
-            if i + 1 >= len(lineas):
-                return contenido, False
+        if i + 1 >= len(lineas):
+            raise Exception(
+                "Panamericana no tiene URL debajo de EXTINF."
+            )
 
-            actual = lineas[i + 1].strip()
+        actual = lineas[i + 1].strip()
 
-            print("➡️ URL actual:")
-            print(actual)
+        if actual == MASTER_PUBLIC_URL:
+            print("canales.m3u ya apunta al master.")
+            return contenido, False
 
-            print("➡️ URL nueva:")
-            print(nueva_url)
+        # Conservar el salto de linea existente.
+        original = lineas[i + 1]
 
-            if actual == nueva_url:
-                print("✅ Sin cambios")
-                return contenido, False
+        if original.endswith("\r\n"):
+            salto = "\r\n"
+        elif original.endswith("\n"):
+            salto = "\n"
+        else:
+            salto = ""
 
-            print("🔄 Actualizando URL...")
+        lineas[i + 1] = MASTER_PUBLIC_URL + salto
 
-            lineas[i + 1] = nueva_url
+        print("Actualizando PanamericanaTkns.")
 
-            return "\n".join(lineas), True
+        return "".join(lineas), True
 
-    print("⚠️ No se encontró PanamericanaTkns")
-
-    return contenido, False
-
-
-# ==============================
-# MAIN
-# ==============================
-if __name__ == "__main__":
-
-    if not GITHUB_TOKEN:
-        raise Exception("❌ Falta GITHUB_TOKEN")
-
-    nueva_url = obtener_panamericana()
-
-    if not nueva_url:
-        raise Exception(
-            "❌ No se pudo obtener la URL de Panamericana"
-        )
-
-    contenido, sha = obtener_m3u()
-
-    nuevo_contenido, cambio = actualizar_m3u(
-        contenido,
-        nueva_url
+    raise Exception(
+        'No se encontro tvg-id="PanamericanaTkns".'
     )
 
-    if cambio:
-        print("\n🚀 Subiendo cambios...")
-        subir(
-            nuevo_contenido,
-            sha
+
+# ==========================================
+# 6. PROCESO PRINCIPAL
+# ==========================================
+
+def main():
+
+    if not GITHUB_TOKEN:
+        raise Exception(
+            "Falta la variable GITHUB_TOKEN."
         )
+
+    print("===================================")
+    print("ACTUALIZADOR PANAMERICANA")
+    print("VIDEO 720P + AUDIO AAC")
+    print("===================================")
+
+    # Obtener streams
+    video_url, audio_url = obtener_panamericana()
+
+    if not video_url or not audio_url:
+        raise Exception(
+            "No se obtuvieron ambas pistas. "
+            "GitHub no sera modificado."
+        )
+
+    # Generar playlist maestro
+    nuevo_master = generar_master(
+        video_url,
+        audio_url
+    )
+
+    print("\nPLAYLIST MAESTRO GENERADO:")
+    print(nuevo_master)
+
+    # Leer master actual
+    master_actual, master_sha = obtener_archivo(
+        PATH_MASTER
+    )
+
+    # Leer lista principal
+    canales_actual, canales_sha = obtener_archivo(
+        PATH_CANALES
+    )
+
+    if canales_actual is None:
+        raise Exception(
+            "No existe canales.m3u en GitHub."
+        )
+
+    # Preparar actualizacion de canales
+    nuevos_canales, cambio_canales = actualizar_canales(
+        canales_actual
+    )
+
+    # Actualizar master
+    if master_actual != nuevo_master:
+
+        print("\nActualizando playlist maestro...")
+
+        guardar_archivo(
+            PATH_MASTER,
+            nuevo_master,
+            master_sha
+        )
+
     else:
-        print("\n✅ Nada que actualizar")
+
+        print("\nPlaylist maestro sin cambios.")
+
+    # Actualizar canales.m3u
+    if cambio_canales:
+
+        print("\nActualizando canales.m3u...")
+
+        guardar_archivo(
+            PATH_CANALES,
+            nuevos_canales,
+            canales_sha
+        )
+
+    else:
+
+        print("\ncanales.m3u sin cambios.")
+
+    print("\nPROCESO FINALIZADO.")
+
+
+if __name__ == "__main__":
+    main()
