@@ -100,7 +100,7 @@ http://190.93.224.42/AMERICA-TV/index.m3u8
 http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/america.stream/playlist.m3u8
 
 #EXTINF:-1 tvg-id="PanamericanaTkns" tvg-logo="https://i.imgur.com/8dElUGL.jpeg" group-title="Peru",05 | PANAMERICANA TV ᴴᴰ |
-https://live2.eu-north-1a.cf.dmcdn.net/sec2(bqpLOxlXuQFIIbEvJBwz0jxmtN44LACHHasJ9s6mtjZF4zRc2UdWCVCWAXpRJps9GKQyicE-m4ZMAI0l685wf0B_KaXkelVD4SwQLKklhxWUV_f81gI5dErlQW818TCS)/cloud/3/xa50i1c/s/live-720.m3u8
+https://live2.eu-north-1a.cf.dmcdn.net/sec2(3dGhUndsBa5bO7YBHWcTdZKPogYhWfRA09iWOF1lX0ZziDSc0-FcaOteIBw6pV2sNpvwqRI6-qEeDG00IFCYP68jWyna-Fh-ruBNE25_gqXcxq1teG7H6NfQGWWHOtTSOkqi4LBQNd0hLkGn4YNlWLfux8hqOXiTTtJh_afVunx576ty_4AIk3uILtJIZQ1rspfgupp0PAqdPbvkGh3G0Q)/cloud/002/3/xa50i1c/s/live-h264-720.m3u8
 
 #EXTINF:-1 tvg-name="Panamericana TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/26/Panamericana_tv_2009.png" tvg-id="PanamericanaTV.pe" tvg-country="PE" group-title="Peru",Panamericana TV
 http://190.93.224.42/PANAMERICANA/index.m3u8
